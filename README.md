@@ -212,8 +212,24 @@ python scripts/regenerate.py --id 384 --traj 0-9 --against forwards-test-000.tar
 python scripts/regenerate.py --id 0 --tree 0 --out out
 ```
 
-A trajectory takes about a minute and a half on one core, after a few seconds
+A trajectory takes a little over a minute on one core, after a few seconds
 enumerating the ligand's conformations.
+
+### Public data
+
+The part of v2 analyzed in the Pinion paper is public, readable without
+credentials, under
+`https://holotypebio-pinion.s3.us-east-2.amazonaws.com/trellis/upstream/`
+(`s3://holotypebio-pinion/trellis/upstream/`), and its trees can be browsed at
+[nextstrain.org/groups/holotypebio](https://nextstrain.org/groups/holotypebio?filter=trellis-v2).
+[DATA-V2.md](DATA-V2.md#public-release) describes what is there;
+`v2/release.sha256` lists every object's checksum.
+
+```bash
+d=trellis-18aa-CSQK-FF-ne45-q0
+aws s3 cp --no-sign-request --recursive s3://holotypebio-pinion/trellis/upstream/$d-indep/ $d-indep/
+grep "$d-indep/" v2/release.sha256 | shasum -a 256 -c
+```
 
 ## Evaluation interface
 
@@ -339,13 +355,14 @@ trellis/
 │   ├── upload_phylogenies_nextstrain_v2.py  # publish trees to Nextstrain
 │   ├── gen_trellis_v2_yaml.py       # config for the trajectories workflow
 │   ├── regenerate.py                # rebuild any trajectory or tree locally
+│   ├── release_public.py            # cut the public release from a full corpus
 │   └── _env.py                      # $S3_BUCKET, $NEXTSTRAIN_GROUP
 ├── viz/
 │   ├── lattice-schematic/   # folding-ensemble / fitness figure component
 │   ├── lattice-trajectory/  # SSWM-trajectory figure component
 │   └── README.md
 ├── notes/                   # dated design records
-├── v2/                      # v2 manifests
+├── v2/                      # v2 manifests and release checksums
 ├── FOLDING.md               # folding technical reference
 ├── EVOLUTION.md             # evolutionary model technical reference
 ├── BENCHMARK.md             # performance benchmarks

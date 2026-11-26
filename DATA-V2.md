@@ -8,6 +8,55 @@
 > `s3://$S3_BUCKET/trellis-trajectories-v2/`. Full design:
 > [`notes/2026-08-25-trellis-v2-generation-spec.md`](notes/2026-08-25-trellis-v2-generation-spec.md).
 
+## Public release
+
+The part of v2 analyzed in the Pinion paper is public, in the S3 bucket `holotypebio-pinion` (us-east-2),
+readable without credentials. It is 2,901 objects, 3.3 GB (the trees are 3.2 GB of that):
+
+```
+https://holotypebio-pinion.s3.us-east-2.amazonaws.com/trellis/upstream/     (s3://holotypebio-pinion/trellis/upstream/)
+  parameters.json                                           the manifest, identical to v2/parameters.json
+  trellis-18aa-<…>-q<ID>-indep/forwards-train-000.tar.zst   950 train ligands: 100 training trajectories
+  trellis-18aa-<…>-q<ID>-indep/forwards-test-000.tar.zst    950 train ligands: their 50 test trajectories
+                                                            50 ood ligands: all 1000 trajectories
+  trellis-18aa-<…>-q<ID>-phylo/auspice.json                 950 train ligands: the labeled tree
+```
+
+- **Test shards and labeled trees** are the full corpus's own files, unchanged.
+- **Train shards are reduced** from 950 trajectories to the first 100 in member order, which are the 100
+  lowest trajectory indices that were not drawn into the ligand's test split:
+
+  ```python
+  test = set(np.random.default_rng(id).permutation(1000)[:50].tolist())
+  train = [t for t in range(1000) if t not in test]      # the released train shard holds train[:100]
+  ```
+
+  Each released member is byte-identical to the member of the full shard.
+- **A labeled tree** is the generated tree (`tree_000.json`) with two node attributes added by the
+  [blab/trajectories](https://github.com/blab/trajectories) workflow, `train_test` (the held-out clades) and
+  `node_id`, and a `train_test` coloring; topology, sequences, mutations and all other attributes are those
+  of the generated tree (checked on ten of the 950).
+- **Not released:** the other 850 training trajectories of each train ligand, the trees of the 50 ood
+  ligands, and the root-to-tip phylo shards. `scripts/regenerate.py` rebuilds any trajectory or tree from
+  `v2/parameters.json`; the phylo shards follow from a labeled tree through the trajectories workflow.
+
+`v2/release.sha256` lists the sha256 of every object (`shasum -a 256` format, paths relative to the prefix),
+and each object also carries it as S3 metadata (`x-amz-meta-sha256`). The release was cut from the full
+corpus by `scripts/release_public.py`.
+
+```bash
+d=trellis-18aa-CSQK-FF-ne45-q0
+aws s3 cp --no-sign-request --recursive s3://holotypebio-pinion/trellis/upstream/$d-indep/ $d-indep/
+grep "$d-indep/" v2/release.sha256 | shasum -a 256 -c
+
+# the released trajectories are what the generator produces
+python scripts/regenerate.py --id 0 --traj 0-2 --against $d-indep/forwards-train-000.tar.zst
+```
+
+The same 950 labeled trees can be browsed at
+`nextstrain.org/groups/holotypebio/trellis-v2/18aa/<SEQ>-<SHAPE>-ne<NE>-q<ID>`, for example
+[CSQK-FF-ne45-q0](https://nextstrain.org/groups/holotypebio/trellis-v2/18aa/CSQK-FF-ne45-q0).
+
 ## Summary
 
 1000 ligands (500 simple 4-mers + 500 complex bent multi-residue), each with a per-ligand `q` and `Ne`,
