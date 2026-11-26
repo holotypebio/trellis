@@ -198,8 +198,10 @@ trellis-phylogenies-v2/trellis-18aa-<SEQ>-<SHAPE>-ne<NE>-q<ID>-phylo/tree_<NNN>.
 ### Regenerate part of the v2 corpus
 
 `scripts/regenerate.py` rebuilds any trajectory or tree on one machine, with no
-AWS. It calls the same generation functions as the Batch workers, so its output
-is the corpus, byte for byte.
+AWS. It calls the same generation functions as the Batch workers. Trajectories
+come out byte for byte. A tree comes out with the same topology, sequences and
+mutations as the corpus's; on a different CPU architecture a few of its stored
+fitness values can differ in the last floating-point digit.
 
 ```bash
 # trajectories 0-9 of ligand 384
@@ -208,7 +210,7 @@ python scripts/regenerate.py --id 384 --traj 0-9 --out out
 # the same, compared with a released shard instead of written
 python scripts/regenerate.py --id 384 --traj 0-9 --against forwards-test-000.tar.zst
 
-# tree 0 of ligand 0 (about two hours)
+# tree 0 of ligand 0 (about an hour)
 python scripts/regenerate.py --id 0 --tree 0 --out out
 ```
 

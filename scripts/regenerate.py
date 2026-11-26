@@ -3,7 +3,9 @@
 Every unit of the v2 corpus is a pure function of its manifest entry and an index: trajectory ``t`` of ligand
 ``id`` is seeded by ``SeedSequence([INDEP_SALT, id, t])`` and tree ``k`` by ``SeedSequence([PHYLO_SALT, id, k])``.
 This script calls the same two functions the Batch workers call (``v2_indep_worker.generate_indep``,
-``v2_phylo_worker.generate_tree``), so its output is the corpus, byte for byte.
+``v2_phylo_worker.generate_tree``). Trajectories come out byte for byte. A tree comes out with the corpus
+tree's topology, sequences and mutations; on a different CPU architecture a few of its stored fitness values
+can differ in the last floating-point digit (3 of 10,997 nodes for ligand 990, arm64 against the corpus's x86).
 
     # trajectories 0-9 of ligand 384 -> out/trellis-18aa-<...>-q384-indep/traj_00000N.fasta
     python scripts/regenerate.py --id 384 --traj 0-9 --out out
