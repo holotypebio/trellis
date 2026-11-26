@@ -1,0 +1,16 @@
+.git
+results
+shards
+trellis-18aa
+dist
+*.egg-info
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+.DS_Store
+*.npz
+environment*
+.claude
+.pytest_cache
+notes
+viz

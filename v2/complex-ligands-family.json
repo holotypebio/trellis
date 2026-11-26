@@ -1,0 +1,8252 @@
+[
+  {
+    "id": "len4-000",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "PMGH",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-001",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "CAET",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-002",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "WMPY",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-003",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "PMNW",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-004",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "TQAI",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-005",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "NASR",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-006",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "ECVA",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-007",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "CGLK",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-008",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "AADA",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-009",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "MPGP",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-010",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "ILYT",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-011",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "IQYQ",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-012",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "QRIV",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-013",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "NRTM",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-014",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "HKLR",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-015",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "CWMI",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-016",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "NGHR",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-017",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "MHSI",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-018",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "VGFR",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-019",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "ACIT",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-020",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "SHFS",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-021",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "CCQH",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-022",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "EVLV",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-023",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "RFSC",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-024",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "KYEW",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-025",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "PNVG",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-026",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "QVES",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-027",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "AIPD",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-028",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "PSWK",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-029",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "LYEL",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-030",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "KWPH",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-031",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "PWAL",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-032",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "SKLK",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-033",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "FSCK",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-034",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "RRRW",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-035",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "EDDR",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-036",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "WQYV",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-037",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "DVCY",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-038",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "YIDM",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-039",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "IVIT",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-040",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "LHFV",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-041",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "DWYG",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-042",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "MQKD",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-043",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "QATR",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-044",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "PMAW",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-045",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "HACS",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-046",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "MVWG",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-047",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "LTPC",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-048",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "HFKV",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-049",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "DNSG",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-050",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "FFVF",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-051",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "DDSG",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-052",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "NVNS",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-053",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "CNLG",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-054",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "KLTT",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-055",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "RYPI",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-056",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "NFNA",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-057",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "WDTK",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-058",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "WWAN",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-059",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "SKVT",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-060",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "ADID",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-061",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "GQMG",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-062",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "RPWS",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-063",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "AVKC",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-064",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "IKKH",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-065",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "LYQS",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-066",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "HYGM",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-067",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "PVEM",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-068",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "HNYR",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-069",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "CEGV",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-070",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "TGQM",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-071",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "NWYR",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-072",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "VYFN",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-073",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "DQAR",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-074",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "EQIV",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-075",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "NNRN",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-076",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "ESMS",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-077",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "HCMY",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-078",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "NKAM",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-079",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "RYMN",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-080",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "HSEI",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-081",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "NEQN",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-082",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "PVYC",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-083",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "MLNR",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-084",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "EQIW",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-085",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "RRGC",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-086",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "IYVF",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-087",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "NWDS",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-088",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "WGDN",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-089",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "DCFV",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-090",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "PYLA",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-091",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "GQIH",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-092",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "RALR",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-093",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "QSFC",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-094",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "NGER",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-095",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "YLMY",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-096",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "EGYA",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-097",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "PLTT",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-098",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "PSQL",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-099",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "VCMT",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-100",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "IMHQ",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-101",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "ISDL",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-102",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "KAVY",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-103",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "TRHS",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-104",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "SQHP",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-105",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "RFKI",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-106",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "KKMN",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-107",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "WKEA",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-108",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "RGVE",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-109",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "IRGT",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-110",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "YATA",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-111",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "HYQY",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-112",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "MMSM",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-113",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "ELFV",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-114",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "RWGG",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-115",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "NNVC",
+    "shape": "FL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-116",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "IWCL",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-117",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "AKPK",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-118",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "NYDG",
+    "shape": "LR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-119",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "GQIT",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-120",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "VPNL",
+    "shape": "LL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-121",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "DRPN",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-122",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "TSMG",
+    "shape": "RF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-123",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "MYGI",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len4-124",
+    "arm": "len4",
+    "length": 4,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "EHIR",
+    "shape": "FF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-000",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "SKPNSD",
+    "shape": "FLRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-001",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ]
+    ],
+    "sequence": "RFGYEY",
+    "shape": "LRLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-002",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "ENHLPV",
+    "shape": "FFLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-003",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ]
+    ],
+    "sequence": "CEQFHN",
+    "shape": "FFLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-004",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "YQFIPH",
+    "shape": "LFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-005",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "WIEGMN",
+    "shape": "RRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-006",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "PEPVES",
+    "shape": "RFFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-007",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -4
+      ],
+      [
+        1,
+        -4
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "NQFSNK",
+    "shape": "LFFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-008",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "DRKRYP",
+    "shape": "RFFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-009",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "PHCPFD",
+    "shape": "FLRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-010",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "PIPYSW",
+    "shape": "LLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-011",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -2
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "EINQQW",
+    "shape": "LFFL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-012",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "EHERKW",
+    "shape": "LFRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-013",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "HGFTTG",
+    "shape": "LRLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-014",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "VLWGFC",
+    "shape": "LLFL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-015",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "AENKEM",
+    "shape": "RRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-016",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        5,
+        -1
+      ]
+    ],
+    "sequence": "YDSLLI",
+    "shape": "FFFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-017",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "FNRKPD",
+    "shape": "FLLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-018",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "HCGIPM",
+    "shape": "FLRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-019",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ]
+    ],
+    "sequence": "KVAHEI",
+    "shape": "FLLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-020",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        4,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "DEKVAT",
+    "shape": "FFFL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-021",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "IALRTE",
+    "shape": "FLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-022",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "NTRSVQ",
+    "shape": "FLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-023",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -4
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "WNTDEM",
+    "shape": "RLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-024",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "YCVKYI",
+    "shape": "FLRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-025",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ]
+    ],
+    "sequence": "FHWYCD",
+    "shape": "FFLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-026",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "WHMYTG",
+    "shape": "RFFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-027",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "TLEWNS",
+    "shape": "LRRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-028",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        4,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "PRVYMN",
+    "shape": "FFFL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-029",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "YLTGSD",
+    "shape": "FLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-030",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "HPDICM",
+    "shape": "FFLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-031",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        5,
+        -1
+      ]
+    ],
+    "sequence": "FGSEEF",
+    "shape": "FFFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-032",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "MMAQHS",
+    "shape": "LLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-033",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ]
+    ],
+    "sequence": "DGPEKI",
+    "shape": "FLLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-034",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "RQHNTR",
+    "shape": "RRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-035",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "MNLPGL",
+    "shape": "FLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-036",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "MQSQEE",
+    "shape": "RFRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-037",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "YAQGMC",
+    "shape": "LRRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-038",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "VLSLRG",
+    "shape": "FLLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-039",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ]
+    ],
+    "sequence": "ELRSTE",
+    "shape": "LRLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-040",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "GIINNN",
+    "shape": "FLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-041",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -2
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "WVINEP",
+    "shape": "LFFL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-042",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "WVCARE",
+    "shape": "FFLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-043",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "PCSEPP",
+    "shape": "LFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-044",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "KDYMDT",
+    "shape": "LFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-045",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "FHCNNC",
+    "shape": "FLRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-046",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "LCRSRT",
+    "shape": "LFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-047",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "IKGEGR",
+    "shape": "FLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-048",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "YNQMSI",
+    "shape": "LRRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-049",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "PVQNNC",
+    "shape": "RRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-050",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "HPHNLH",
+    "shape": "LRRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-051",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "HFMYPP",
+    "shape": "LLRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-052",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "VIKNNY",
+    "shape": "LLFL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-053",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "KFTNCE",
+    "shape": "LFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-054",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "KWCGMA",
+    "shape": "FFLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-055",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -4
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "LFEWYM",
+    "shape": "RLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-056",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        4,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "LYAPAM",
+    "shape": "FFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-057",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "TFQEFK",
+    "shape": "FFLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-058",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ]
+    ],
+    "sequence": "QKFSNM",
+    "shape": "FFLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-059",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "EWGLNE",
+    "shape": "FRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-060",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "LAPKFS",
+    "shape": "LFRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-061",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ]
+    ],
+    "sequence": "PFHPRP",
+    "shape": "LRLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-062",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "GYWSGT",
+    "shape": "LLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-063",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "GSENEC",
+    "shape": "LLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-064",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "KMAECS",
+    "shape": "LRFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-065",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -4
+      ],
+      [
+        1,
+        -4
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "VFHHMI",
+    "shape": "LFFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-066",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "IRYDDG",
+    "shape": "LLFL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-067",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ]
+    ],
+    "sequence": "RRNYVY",
+    "shape": "LFLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-068",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "NKGHRF",
+    "shape": "LRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-069",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "QMGHVA",
+    "shape": "LFRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-070",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "NQNNSP",
+    "shape": "RLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-071",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "VSEYDW",
+    "shape": "RRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-072",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "YCVMNE",
+    "shape": "LFRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-073",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "TFALIL",
+    "shape": "LFRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-074",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "CFGIKF",
+    "shape": "LLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-075",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "GKWYKI",
+    "shape": "FLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-076",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "IPPQSQ",
+    "shape": "LRRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-077",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "CKNWRH",
+    "shape": "RLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-078",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "QNVDLC",
+    "shape": "FLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-079",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "HSWVLP",
+    "shape": "FLRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-080",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        4,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "DLGSYL",
+    "shape": "FFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-081",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "RGHEVM",
+    "shape": "LRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-082",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "PAIRYQ",
+    "shape": "RLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-083",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "QRQDNI",
+    "shape": "LFRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-084",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "YQTAKE",
+    "shape": "LFRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-085",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        4,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "KQIWDD",
+    "shape": "FFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-086",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "NPVIWR",
+    "shape": "LRFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-087",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "FRDCRF",
+    "shape": "LLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-088",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "NKLDHQ",
+    "shape": "FLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-089",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "RWEEQG",
+    "shape": "LRRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-090",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "WWWSAG",
+    "shape": "LRRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-091",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "WGAREV",
+    "shape": "RRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-092",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "DRFMYL",
+    "shape": "RFRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-093",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "FLSRDN",
+    "shape": "LRLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-094",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "ITTLFV",
+    "shape": "RFRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-095",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "PKSIEY",
+    "shape": "FLLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-096",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ]
+    ],
+    "sequence": "QIYLNL",
+    "shape": "LRLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-097",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "TMEHVY",
+    "shape": "FFLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-098",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        4,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "YCKACG",
+    "shape": "FFLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-099",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "KKYYCH",
+    "shape": "LLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-100",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "ILMDLI",
+    "shape": "FLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-101",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -4
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "IAFQGY",
+    "shape": "RLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-102",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "IYELTY",
+    "shape": "LRFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-103",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ]
+    ],
+    "sequence": "AMCKAG",
+    "shape": "FFLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-104",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "TFKNSS",
+    "shape": "FRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-105",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        5,
+        -1
+      ]
+    ],
+    "sequence": "HMFARL",
+    "shape": "FFFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-106",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "MDRCCR",
+    "shape": "LLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-107",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "VTVEMY",
+    "shape": "LRRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-108",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "TFGLLV",
+    "shape": "LFRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-109",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "QLGGSI",
+    "shape": "FLLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-110",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "GYKKVT",
+    "shape": "LRFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-111",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "sequence": "AVRWIF",
+    "shape": "LFRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-112",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "sequence": "EERWGE",
+    "shape": "LLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-113",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "NQNRVC",
+    "shape": "FFLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-114",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "TTTMGY",
+    "shape": "LRFF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-115",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ]
+    ],
+    "sequence": "RKWHWR",
+    "shape": "FFLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-116",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "RDDDYP",
+    "shape": "FLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-117",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ]
+    ],
+    "sequence": "GMIRES",
+    "shape": "FFLL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-118",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "QVYDTM",
+    "shape": "FLRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-119",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "ICSDLR",
+    "shape": "FLLF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-120",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        3,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -3
+      ]
+    ],
+    "sequence": "ANCYMK",
+    "shape": "FLRL",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-121",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -4
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ]
+    ],
+    "sequence": "YRKREI",
+    "shape": "RLFR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-122",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        4,
+        -1
+      ]
+    ],
+    "sequence": "TGLNVP",
+    "shape": "FLRF",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-123",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "sequence": "ELAQYN",
+    "shape": "LLRR",
+    "anchor": [
+      0,
+      -1
+    ]
+  },
+  {
+    "id": "len6-124",
+    "arm": "len6",
+    "length": 6,
+    "positions": [
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ]
+    ],
+    "sequence": "IDITPG",
+    "shape": "FLLR",
+    "anchor": [
+      0,
+      -1
+    ]
+  }
+]
