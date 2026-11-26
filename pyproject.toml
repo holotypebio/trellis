@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trellis-protein"
+version = "0.1.0"
+description = "Lattice protein synthetic data for evolutionary trajectory models"
+readme = "README.md"
+license = {file = "LICENSE.md"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Trevor Bedford"},
+]
+dependencies = [
+    "numpy>=1.24",
+    "numba>=0.58",
+    "zstandard>=0.21",
+]
+
+[project.optional-dependencies]
+aws = ["boto3[crt]>=1.28"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Repository = "https://github.com/holotypebio/trellis"
+
+[tool.setuptools.packages.find]
+include = ["trellis*"]
+
+[tool.setuptools.package-data]
+trellis = ["mj_matrix.csv"]
+
+[tool.pytest.ini_options]
+markers = ["slow: takes tens of seconds"]
