@@ -1,0 +1,11 @@
+{
+  "datasets": [
+    { "id": "simple", "label": "Simple" },
+    { "id": "complex6_compact", "label": "Complex — compact" },
+    { "id": "complex6_L", "label": "Complex — L" },
+    { "id": "complex6_cup", "label": "Complex — cup" },
+    { "id": "complex6_zigzag", "label": "Complex — zigzag" },
+    { "id": "complex6_scurve", "label": "Complex — S-curve" }
+  ],
+  "default": "simple"
+}

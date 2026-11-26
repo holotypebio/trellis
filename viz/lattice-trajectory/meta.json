@@ -1,0 +1,4 @@
+{
+  "datasets": [{ "id": "trajectory", "label": "KEVT trajectory" }],
+  "default": "trajectory"
+}

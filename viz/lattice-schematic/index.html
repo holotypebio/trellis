@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Lattice folding ensemble</title>
+<style>
+    /* IBM Plex Mono, bundled for a brand-accurate standalone preview. In a press
+       manuscript the theme supplies the font + tokens; the component only reads
+       var(--...). */
+    @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("./fonts/IBMPlexMono-400.woff2") format("woff2");
+    }
+    @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("./fonts/IBMPlexMono-600.woff2") format("woff2");
+    }
+
+    /* Theme tokens for the standalone preview — a direct-perception
+       visual system: cool near-white paper, cool near-black ink, IBM Plex Mono. */
+    :root {
+        --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+        --mono: "IBM Plex Mono", "SF Mono", ui-monospace, "Menlo", Consolas, monospace;
+        --paper: oklch(0.985 0.002 250);
+        --ink: oklch(0.22 0.008 250);
+        --ink-muted: color-mix(in oklch, var(--ink) 60%, var(--paper));
+        --ink-fill: color-mix(in oklch, var(--ink) 80%, var(--paper));
+        --line: color-mix(in oklch, var(--ink) 15%, var(--paper));
+        --wash: color-mix(in oklch, var(--ink) 6%, var(--paper));
+    }
+
+    html, body { margin: 0; }
+    body {
+        padding: 24px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--mono);
+    }
+    #bar { max-width: 900px; margin: 0 auto 12px; font-size: 13px; color: var(--ink-muted); }
+    #bar select {
+        font-family: var(--mono); font-size: 13px; color: var(--ink);
+        background: var(--paper); border: 1px solid var(--line);
+        border-radius: 4px; padding: 3px 6px;
+    }
+    #fig { max-width: 900px; margin: 0 auto; }
+</style>
+<div id="bar"></div>
+<div id="fig"></div>
+<script type="module">
+    import { render } from "./lattice-schematic.js";
+    const slot = document.getElementById("fig");
+    const bar = document.getElementById("bar");
+    const meta = await fetch("./meta.json").then((r) => r.json()).catch(() => null);
+    const params = new URLSearchParams(location.search);
+    const datasets = meta?.datasets ?? [{ id: meta?.default ?? "trajectory_final", label: "" }];
+    let fig = null;
+
+    // ?panels=N limits the standalone preview to the first N folds (matches the
+    // opts.panels a host page can pass); omitted -> all.
+    const nPanels = Number(params.get("panels")) || undefined;
+
+    async function show(id) {
+        const data = await fetch(`./data/${id}.json`).then((r) => r.json());
+        if (fig) fig.destroy();
+        fig = render(slot, data, { mode: "slide", panels: nPanels });
+    }
+
+    // dataset picker (standalone preview only; a host page supplies the dataset)
+    if (datasets.length > 1) {
+        const label = document.createElement("label");
+        label.textContent = "Ligand ";
+        const sel = document.createElement("select");
+        for (const d of datasets) {
+            const o = document.createElement("option");
+            o.value = d.id; o.textContent = d.label || d.id;
+            sel.appendChild(o);
+        }
+        sel.value = params.get("dataset") ?? meta?.default ?? datasets[0].id;
+        sel.addEventListener("change", () => {
+            const u = new URL(location);
+            u.searchParams.set("dataset", sel.value);
+            history.replaceState(null, "", u);
+            show(sel.value);
+        });
+        label.appendChild(sel);
+        bar.appendChild(label);
+    }
+
+    await show(params.get("dataset") ?? meta?.default ?? datasets[0].id);
+    new ResizeObserver(() => fig && fig.resize()).observe(slot);
+</script>
