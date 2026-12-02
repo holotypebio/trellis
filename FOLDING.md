@@ -151,8 +151,16 @@ JIT-compiled DFS:
    total contacts, without storing anything.
 2. **Pass 2 (storage):** Allocate exact-size numpy arrays and fill them.
 
-The DFS uses an explicit stack on a 41×41 boolean grid (supporting
-coordinates from −20 to +20, sufficient for chains up to ~30 residues).
+The DFS uses an explicit stack on a 43×43 boolean grid (coordinates from
+−20 to +20 plus a one-site margin, sufficient for chains up to 21 residues).
+
+Contacts are counted as the walk is built. When a residue is placed, each
+occupied neighboring site other than its chain predecessor is one new
+intra-protein contact, and each neighboring ligand site is one new binding
+contact. A finished walk's contact count is therefore known without
+inspecting it: walks below `min_contacts` (see Mean-field pruning) are
+tallied and dropped immediately, and contact pairs are listed only for the
+walks that are stored.
 
 ### ConformationDatabase
 
@@ -192,7 +200,7 @@ one-time enumeration):
 | 14-mer | 26.5s | 0.050s | 530x |
 | 16-mer | 228s | 0.41s | 555x |
 
-Enumeration is a one-time cost (~6s for 18-mers with a ligand). For SSWM
+Enumeration is a one-time cost (~2s for 18-mers with a ligand). For SSWM
 trajectories that fold ~60 sequences per step over 100 steps, the
 enumeration cost is amortized over thousands of fold calls.
 

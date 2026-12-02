@@ -22,8 +22,8 @@ from trellis.fold_bb import FoldResult
 from trellis.lattice import Conformation, enumerate_saws, get_contacts
 from trellis.ligand import Ligand
 
-_GRID_SIZE = 41
-_GRID_OFFSET = 20
+_GRID_SIZE = 43
+_GRID_OFFSET = 21
 _MOVES = np.array([[0, 1], [0, -1], [1, 0], [-1, 0]], dtype=np.int32)
 
 # A conformation whose energy exceeds the running minimum by more than this many
@@ -133,6 +133,19 @@ def _enumerate_numba(
     else:
         y_locked_stack[start_depth] = True  # no symmetry filtering
 
+    # Running contact counts for residues 0..depth. Counting as each residue is
+    # placed makes the prune test at a leaf O(1); only stored leaves are scanned.
+    n_contacts = np.zeros(chain_length, dtype=np.int64)
+    n_binding = np.zeros(chain_length, dtype=np.int64)
+    for d in range(start_depth):
+        gx = path_x[d] + _GRID_OFFSET
+        gy = path_y[d] + _GRID_OFFSET
+        n_binding[d] = (
+            (n_binding[d - 1] if d > 0 else 0)
+            + ligand_grid[gx + 1, gy] + ligand_grid[gx - 1, gy]
+            + ligand_grid[gx, gy + 1] + ligand_grid[gx, gy - 1]
+        )
+
     depth = start_depth
     move_idx[depth] = 0
 
@@ -160,48 +173,51 @@ def _enumerate_numba(
         gx = nx + _GRID_OFFSET
         gy = ny + _GRID_OFFSET
 
-        if gx < 0 or gx >= _GRID_SIZE or gy < 0 or gy >= _GRID_SIZE:
+        if gx < 1 or gx >= _GRID_SIZE - 1 or gy < 1 or gy >= _GRID_SIZE - 1:
             continue
 
         if grid[gx, gy] or ligand_grid[gx, gy]:
             continue
 
-        # Place residue at depth
+        # Place residue at depth. Every occupied neighbor other than the chain
+        # predecessor is a new intra-protein contact.
         path_x[depth] = nx
         path_y[depth] = ny
         grid[gx, gy] = True
+        n_contacts[depth] = (
+            n_contacts[depth - 1] - 1
+            + grid[gx + 1, gy] + grid[gx - 1, gy]
+            + grid[gx, gy + 1] + grid[gx, gy - 1]
+        )
+        n_binding[depth] = (
+            n_binding[depth - 1]
+            + ligand_grid[gx + 1, gy] + ligand_grid[gx - 1, gy]
+            + ligand_grid[gx, gy + 1] + ligand_grid[gx, gy - 1]
+        )
 
         if depth + 1 == chain_length:
-            # Leaf: count intra-protein contacts
-            n_new_contacts = 0
-            for i in range(chain_length):
-                for j in range(i + 2, chain_length):
-                    if abs(path_x[i] - path_x[j]) + abs(path_y[i] - path_y[j]) == 1:
-                        n_new_contacts += 1
-
+            n_new_contacts = n_contacts[depth]
             if n_new_contacts < min_contacts:
                 if n_new_contacts < len(pruned_counts):
                     pruned_counts[n_new_contacts] += 1
             else:
                 if not count_only:
-                    c = 0
+                    c = contact_cursor
                     for i in range(chain_length):
                         for j in range(i + 2, chain_length):
                             if abs(path_x[i] - path_x[j]) + abs(path_y[i] - path_y[j]) == 1:
-                                contact_pairs[contact_cursor + c, 0] = i
-                                contact_pairs[contact_cursor + c, 1] = j
+                                contact_pairs[c, 0] = i
+                                contact_pairs[c, 1] = j
+                                c += 1
+                    c = binding_cursor
+                    for i in range(chain_length):
+                        for k in range(n_ligand):
+                            if abs(path_x[i] - ligand_pos[k, 0]) + abs(path_y[i] - ligand_pos[k, 1]) == 1:
+                                binding_pairs[c, 0] = i
+                                binding_pairs[c, 1] = k
                                 c += 1
                 contact_cursor += n_new_contacts
-
-                n_new_binding = 0
-                for i in range(chain_length):
-                    for k in range(n_ligand):
-                        if abs(path_x[i] - ligand_pos[k, 0]) + abs(path_y[i] - ligand_pos[k, 1]) == 1:
-                            if not count_only:
-                                binding_pairs[binding_cursor + n_new_binding, 0] = i
-                                binding_pairs[binding_cursor + n_new_binding, 1] = k
-                            n_new_binding += 1
-                binding_cursor += n_new_binding
+                binding_cursor += n_binding[depth]
 
                 if not count_only:
                     contact_offsets[conf_idx + 1] = contact_cursor

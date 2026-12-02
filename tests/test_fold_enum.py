@@ -14,8 +14,8 @@ from trellis.fold_enum import (
     load_database,
     save_database,
 )
-from trellis.lattice import enumerate_saws
-from trellis.ligand import create_ligand
+from trellis.lattice import enumerate_saws, get_contacts
+from trellis.ligand import binding_contacts, create_ligand
 
 
 # ---------------------------------------------------------------------------
@@ -40,6 +40,30 @@ def test_db_counts_with_ligand():
         )
         assert db.n_conformations == expected
         assert db.reduced_symmetry is False
+
+
+def test_db_contact_counts_match_brute_force():
+    """Stored/pruned conformations and contact totals agree with a direct tally."""
+    min_contacts = 2
+    for n, lig in [(9, None), (8, create_ligand("FW", anchor=(0, -1)))]:
+        db = enumerate_conformations(
+            n, lig, min_contacts=min_contacts, store_coordinates=True,
+        )
+        by_contacts = [0] * (min_contacts + 1)  # last bin: stored
+        n_intra = n_binding = 0
+        for conf in enumerate_saws(n, reduce_symmetry=lig is None):
+            if lig is not None and lig.sites & set(conf):
+                continue
+            contacts = get_contacts(conf)
+            by_contacts[min(len(contacts), min_contacts)] += 1
+            if len(contacts) >= min_contacts:
+                n_intra += len(contacts)
+                if lig is not None:
+                    n_binding += len(binding_contacts(conf, lig))
+        assert db.n_conformations == by_contacts[min_contacts]
+        assert list(db.pruned_counts) == by_contacts[:min_contacts]
+        assert len(db.contact_pairs) == n_intra
+        assert len(db.binding_pairs) == n_binding
 
 
 def test_db_offsets_shape():
