@@ -164,23 +164,39 @@ walks that are stored.
 
 ### ConformationDatabase
 
-A dataclass holding precomputed contacts in CSR-like (compressed sparse row)
-layout:
+A conformation's energy depends only on which residues are in contact, so
+conformations with identical intra-protein and binding contacts score
+identically for every sequence. After enumeration these are merged: the
+database holds one **entry** per distinct set of contacts, with a
+`multiplicity` counting the conformations it stands for. For 18-mers with a
+4-residue ligand, 5.39M stored conformations collapse to 595K entries.
 
-- `contact_pairs` — (total_contacts, 2) int32 array of intra-protein
+The merge is exact. A hash brings candidate conformations together, and
+their contact lists are then compared directly. Entries keep the order of
+their first conformation, so ties for the native state resolve as they would
+without merging.
+
+The dataclass holds the contacts in CSR-like (compressed sparse row) layout:
+
+- `contact_pairs` — (total_contacts, 2) int8 array of intra-protein
   contact pairs (i, j) with j > i+1.
-- `contact_offsets` — (n_conformations + 1,) int64 array where
-  `contact_offsets[k]` points to the first contact of conformation k.
+- `contact_offsets` — (n_entries + 1,) int64 array where
+  `contact_offsets[k]` points to the first contact of entry k.
 - `binding_pairs` / `binding_offsets` — same layout for protein-ligand
   contacts.
-- `coordinates` — optional (n_conformations, chain_length, 2) int32 array
-  of (x, y) positions, stored when `store_coordinates=True`.
+- `multiplicity` — (n_entries,) int64 array of conformations per entry.
+  `n_conformations` is its sum.
+- `coordinates` — optional (n_entries, chain_length, 2) int8 array of (x, y)
+  positions, stored when `store_coordinates=True`. Coordinates belong to
+  individual conformations, so in this mode nothing is merged and every
+  multiplicity is 1.
 
 ### Scoring
 
-Scoring a single sequence iterates over conformations, accumulating
+Scoring a single sequence iterates over entries, accumulating
 intra-protein and protein-ligand contact energies from the CSR arrays,
 computing Boltzmann weights for Z and the binding-weighted ensemble average.
+Each entry's weight is multiplied by its multiplicity.
 
 **Batch scoring** (used in SSWM) processes multiple sequences at once.
 It precomputes a pair energy table — `mj[aa[s,i], aa[s,j]]` for all
@@ -200,7 +216,8 @@ one-time enumeration):
 | 14-mer | 26.5s | 0.050s | 530x |
 | 16-mer | 228s | 0.41s | 555x |
 
-Enumeration is a one-time cost (~2s for 18-mers with a ligand). For SSWM
+Enumeration is a one-time cost (~3s for 18-mers with a ligand, including
+the merge). For SSWM
 trajectories that fold ~60 sequences per step over 100 steps, the
 enumeration cost is amortized over thousands of fold calls.
 
@@ -247,8 +264,8 @@ for every conformation during the enumeration pass. This enables O(1)
 coordinate lookup when recovering the native conformation for display.
 
 When coordinates are not stored, the native conformation can still be
-recovered by re-enumerating SAWs and indexing into the sequence — slower but
-memory-efficient.
+recovered by re-enumerating SAWs and returning the first one whose contacts
+match the native entry — slower but memory-efficient.
 
 ## Design history
 

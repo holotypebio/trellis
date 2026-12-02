@@ -68,8 +68,9 @@ def test_db_contact_counts_match_brute_force():
 
 def test_db_offsets_shape():
     db = enumerate_conformations(6, min_contacts=0)
-    assert db.contact_offsets.shape == (db.n_conformations + 1,)
-    assert db.binding_offsets.shape == (db.n_conformations + 1,)
+    assert db.multiplicity.sum() == db.n_conformations
+    assert db.contact_offsets.shape == (len(db.multiplicity) + 1,)
+    assert db.binding_offsets.shape == (len(db.multiplicity) + 1,)
     assert db.contact_offsets[0] == 0
     assert db.contact_offsets[-1] == len(db.contact_pairs)
 
@@ -134,6 +135,34 @@ def test_fold_different_sequences_same_db(mj, ligand):
         r_en = fold(seq, mj, ligand, db=db)
         assert r_en.native_energy == pytest.approx(r_bb.native_energy)
         assert r_en.ensemble_binding_energy == pytest.approx(r_bb.ensemble_binding_energy, rel=1e-10)
+
+
+# ---------------------------------------------------------------------------
+# Merged entries vs one entry per conformation
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("min_contacts", [0, 4])
+def test_merged_db_matches_per_conformation_db(min_contacts, mj):
+    """Merging conformations with identical contacts must not change any fold."""
+    for lig in [None, create_ligand("FWYL", anchor=(0, -1))]:
+        merged = enumerate_conformations(10, lig, min_contacts=min_contacts)
+        full = enumerate_conformations(
+            10, lig, min_contacts=min_contacts, store_coordinates=True,
+        )
+        assert np.all(full.multiplicity == 1)
+        assert merged.multiplicity.sum() == full.n_conformations
+        assert len(merged.multiplicity) < full.n_conformations
+        # Homopolymers and two-letter sequences have many tied native states.
+        for seq in ["ACDEFGHIKL", "FWYLMKRPQV", "FFFFFFFFFF", "KKKKKKKKKK", "FKFKKFFKFK"]:
+            r_m = fold(seq, mj, lig, db=merged)
+            r_f = fold(seq, mj, lig, db=full)
+            assert r_m.native_energy == r_f.native_energy
+            assert r_m.native_binding_energy == r_f.native_binding_energy
+            assert r_m.native_conformation == r_f.native_conformation
+            assert r_m.partition_function == pytest.approx(r_f.partition_function, rel=1e-10)
+            assert r_m.ensemble_binding_energy == pytest.approx(
+                r_f.ensemble_binding_energy, rel=1e-10,
+            )
 
 
 # ---------------------------------------------------------------------------

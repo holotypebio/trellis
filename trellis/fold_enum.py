@@ -20,7 +20,7 @@ import numpy as np
 from trellis.energy import AA_INDEX
 from trellis.fold_bb import FoldResult
 from trellis.lattice import Conformation, enumerate_saws, get_contacts
-from trellis.ligand import Ligand
+from trellis.ligand import Ligand, binding_contacts
 
 _GRID_SIZE = 43
 _GRID_OFFSET = 21
@@ -242,21 +242,89 @@ def _enumerate_numba(
     return conf_idx, contact_cursor, binding_cursor
 
 
+@numba.njit(cache=True)
+def _same_contacts(pairs, offsets, a, b):
+    """True if conformations *a* and *b* have identical contact lists."""
+    n = offsets[a + 1] - offsets[a]
+    if offsets[b + 1] - offsets[b] != n:
+        return False
+    for m in range(n):
+        if (pairs[offsets[a] + m, 0] != pairs[offsets[b] + m, 0]
+                or pairs[offsets[a] + m, 1] != pairs[offsets[b] + m, 1]):
+            return False
+    return True
+
+
+@numba.njit(cache=True)
+def _group_identical(contact_pairs, contact_offsets, binding_pairs, binding_offsets):
+    """Group conformations whose intra-protein and binding contacts are identical.
+
+    Returns (first conformation of each group, group sizes), with groups in
+    order of their first conformation. The hash only brings candidates
+    together; membership is decided by comparing the contact lists, so the
+    grouping is exact.
+    """
+    n_conf = len(contact_offsets) - 1
+    hashes = np.empty(n_conf, dtype=np.uint64)
+    for k in range(n_conf):
+        h = np.uint64(14695981039346656037)  # FNV-1a
+        for c in range(contact_offsets[k], contact_offsets[k + 1]):
+            h = (h ^ np.uint64(contact_pairs[c, 0])) * np.uint64(1099511628211)
+            h = (h ^ np.uint64(contact_pairs[c, 1])) * np.uint64(1099511628211)
+        h = (h ^ np.uint64(255)) * np.uint64(1099511628211)  # list separator
+        for c in range(binding_offsets[k], binding_offsets[k + 1]):
+            h = (h ^ np.uint64(binding_pairs[c, 0])) * np.uint64(1099511628211)
+            h = (h ^ np.uint64(binding_pairs[c, 1])) * np.uint64(1099511628211)
+        hashes[k] = h
+
+    first = np.empty(n_conf, dtype=np.int64)
+    size = np.empty(n_conf, dtype=np.int64)
+    n_groups = 0
+    # mergesort is stable, so equal hashes stay in enumeration order
+    for k in np.argsort(hashes, kind="mergesort"):
+        if (n_groups > 0
+                and _same_contacts(contact_pairs, contact_offsets, first[n_groups - 1], k)
+                and _same_contacts(binding_pairs, binding_offsets, first[n_groups - 1], k)):
+            size[n_groups - 1] += 1
+        else:
+            first[n_groups] = k
+            size[n_groups] = 1
+            n_groups += 1
+    by_first = np.argsort(first[:n_groups])
+    return first[:n_groups][by_first], size[:n_groups][by_first]
+
+
+def _take_rows(pairs: np.ndarray, offsets: np.ndarray, rows: np.ndarray):
+    """Select the contact lists of *rows* from a CSR (pairs, offsets) layout."""
+    starts = offsets[rows]
+    lengths = offsets[rows + 1] - starts
+    new_offsets = np.concatenate(([0], np.cumsum(lengths)))
+    idx = np.repeat(starts - new_offsets[:-1], lengths) + np.arange(new_offsets[-1])
+    return pairs[idx], new_offsets
+
+
 @dataclass
 class ConformationDatabase:
-    """Pre-enumerated conformations for a given chain length and ligand."""
+    """Pre-enumerated conformations for a given chain length and ligand.
+
+    Conformations with identical contacts have identical energy for every
+    sequence, so each distinct set of contacts is stored once, as an entry
+    with a ``multiplicity``. Entries are ordered by their first conformation.
+    When coordinates are stored, every conformation keeps its own entry.
+    """
 
     chain_length: int
     ligand: Ligand | None
-    n_conformations: int
+    n_conformations: int            # conformations represented (sum of multiplicity)
     contact_pairs: np.ndarray       # (total_contacts, 2) int8
-    contact_offsets: np.ndarray     # (n_conformations + 1,) int64
+    contact_offsets: np.ndarray     # (n_entries + 1,) int64
     binding_pairs: np.ndarray       # (total_binding_contacts, 2) int8
-    binding_offsets: np.ndarray     # (n_conformations + 1,) int64
+    binding_offsets: np.ndarray     # (n_entries + 1,) int64
+    multiplicity: np.ndarray        # (n_entries,) int64
     reduced_symmetry: bool          # True if SAWs were symmetry-reduced
     min_contacts: int = 0
     pruned_counts: np.ndarray | None = None  # (min_contacts,) int64
-    coordinates: np.ndarray | None = None    # (n_conformations, chain_length, 2) int8
+    coordinates: np.ndarray | None = None    # (n_entries, chain_length, 2) int8
 
 
 def enumerate_conformations(
@@ -278,7 +346,9 @@ def enumerate_conformations(
 
     When *store_coordinates* is True, the (x, y) positions for every
     stored conformation are kept in ``coordinates``.  This is needed for
-    visualization but costs extra memory.
+    visualization but costs extra memory.  It also keeps one entry per
+    conformation; otherwise conformations with identical contacts are
+    merged into a single entry with a multiplicity.
     """
     use_reduced = ligand is None
 
@@ -327,6 +397,17 @@ def enumerate_conformations(
         pruned_counts, coords,
     )
 
+    # Keep one entry per distinct set of contacts. Coordinates are per
+    # conformation, so storing them keeps every conformation separate.
+    if store_coordinates:
+        multiplicity = np.ones(n_conf, dtype=np.int64)
+    else:
+        first, multiplicity = _group_identical(
+            contact_pairs, contact_offsets, binding_pairs, binding_offsets,
+        )
+        contact_pairs, contact_offsets = _take_rows(contact_pairs, contact_offsets, first)
+        binding_pairs, binding_offsets = _take_rows(binding_pairs, binding_offsets, first)
+
     return ConformationDatabase(
         chain_length=chain_length,
         ligand=ligand,
@@ -335,6 +416,7 @@ def enumerate_conformations(
         contact_offsets=contact_offsets,
         binding_pairs=binding_pairs,
         binding_offsets=binding_offsets,
+        multiplicity=multiplicity,
         reduced_symmetry=use_reduced,
         min_contacts=min_contacts,
         pruned_counts=pruned_counts if min_contacts > 0 else None,
@@ -346,22 +428,25 @@ def _recover_native_conformation(
     best_idx: int,
     db: ConformationDatabase,
 ) -> Conformation:
-    """Return the conformation at *best_idx* in the database."""
+    """Return the first conformation with the contacts of entry *best_idx*."""
     if db.coordinates is not None:
         row = db.coordinates[best_idx]
         return tuple((int(row[i, 0]), int(row[i, 1])) for i in range(db.chain_length))
 
+    c0, c1 = db.contact_offsets[best_idx], db.contact_offsets[best_idx + 1]
+    contacts = [(int(i), int(j)) for i, j in db.contact_pairs[c0:c1]]
+    b0, b1 = db.binding_offsets[best_idx], db.binding_offsets[best_idx + 1]
+    binding = [(int(i), int(k)) for i, k in db.binding_pairs[b0:b1]]
+
     ligand_sites = db.ligand.sites if db.ligand is not None else frozenset()
-    idx = 0
     for conf in enumerate_saws(db.chain_length, reduce_symmetry=db.reduced_symmetry):
         if ligand_sites and ligand_sites & set(conf):
             continue
-        if db.min_contacts > 0 and len(get_contacts(conf)) < db.min_contacts:
+        if get_contacts(conf) != contacts:
             continue
-        if idx == best_idx:
+        if db.ligand is None or binding_contacts(conf, db.ligand) == binding:
             return conf
-        idx += 1
-    raise RuntimeError(f"conformation index {best_idx} out of range")
+    raise RuntimeError(f"no conformation matches entry {best_idx}")
 
 
 @numba.njit(cache=True)
@@ -373,6 +458,7 @@ def _score_conformations(
     contact_offsets: np.ndarray,
     binding_pairs: np.ndarray,
     binding_offsets: np.ndarray,
+    multiplicity: np.ndarray,
     temperature: float,
 ) -> tuple[float, float, float, float, int]:
     """Score all conformations.
@@ -409,7 +495,7 @@ def _score_conformations(
 
         # skip conformations whose Boltzmann weight is negligible (exact)
         if total <= best_energy + skip_e:
-            boltz = np.exp(-total / temperature)
+            boltz = multiplicity[k] * np.exp(-total / temperature)
             Z_sum += boltz
             binding_weighted_sum += e_bind * boltz
 
@@ -425,6 +511,7 @@ def _score_conformations_batch(
     contact_offsets: np.ndarray,
     binding_pairs: np.ndarray,
     binding_offsets: np.ndarray,
+    multiplicity: np.ndarray,
     temperature: float,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Score all conformations for a batch of sequences in one pass."""
@@ -499,7 +586,7 @@ def _score_conformations_batch(
 
             # skip conformations whose Boltzmann weight is negligible (exact)
             if total <= best_energy[s] + skip_e:
-                boltz = np.exp(-total * inv_T)
+                boltz = multiplicity[k] * np.exp(-total * inv_T)
                 Z_sum[s] += boltz
                 bw_sum[s] += e_bind * boltz
 
@@ -587,7 +674,7 @@ def fold(
             aa_idx, lig_idx, mj_matrix,
             db.contact_pairs, db.contact_offsets,
             db.binding_pairs, db.binding_offsets,
-            temperature,
+            db.multiplicity, temperature,
         )
     )
 
@@ -660,7 +747,7 @@ def fold_batch(
         aa_batch, lig_idx, mj_matrix,
         db.contact_pairs, db.contact_offsets,
         db.binding_pairs, db.binding_offsets,
-        temperature,
+        db.multiplicity, temperature,
     )
 
     if db.pruned_counts is not None and db.min_contacts > 0:
@@ -699,6 +786,7 @@ def save_database(db: ConformationDatabase, path: str) -> None:
         "contact_offsets": db.contact_offsets,
         "binding_pairs": db.binding_pairs,
         "binding_offsets": db.binding_offsets,
+        "multiplicity": db.multiplicity,
     }
     if db.ligand is not None:
         meta["ligand_sequence"] = np.array(list(db.ligand.sequence))
@@ -725,6 +813,11 @@ def load_database(path: str) -> ConformationDatabase:
 
     mc = int(data["min_contacts"]) if "min_contacts" in data else 0
     pc = data["pruned_counts"] if "pruned_counts" in data else None
+    # Databases saved before conformations were merged have one entry each
+    mult = (
+        data["multiplicity"] if "multiplicity" in data
+        else np.ones(int(data["n_conformations"]), dtype=np.int64)
+    )
 
     return ConformationDatabase(
         chain_length=int(data["chain_length"]),
@@ -734,6 +827,7 @@ def load_database(path: str) -> ConformationDatabase:
         contact_offsets=data["contact_offsets"],
         binding_pairs=data["binding_pairs"],
         binding_offsets=data["binding_offsets"],
+        multiplicity=mult,
         reduced_symmetry=bool(data["reduced_symmetry"]),
         min_contacts=mc,
         pruned_counts=pc,
