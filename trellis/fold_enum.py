@@ -26,13 +26,6 @@ _GRID_SIZE = 43
 _GRID_OFFSET = 21
 _MOVES = np.array([[0, 1], [0, -1], [1, 0], [-1, 0]], dtype=np.int32)
 
-# A conformation whose energy exceeds the running minimum by more than this many
-# units of kT has Boltzmann weight < exp(-44) ~ 1e-19 relative to the native and is
-# skipped (no exp) when accumulating the partition function. This is exact to well
-# under the rel=1e-10 cross-validation tolerance even for hundreds of millions of
-# conformations, and the native (min-energy) fold is still tracked over all of them.
-_SKIP_THRESHOLD = 44.0
-
 
 @numba.njit(cache=True)
 def _enumerate_numba(
@@ -450,56 +443,14 @@ def _recover_native_conformation(
 
 
 @numba.njit(cache=True)
-def _score_conformations(
-    aa_indices: np.ndarray,
-    lig_indices: np.ndarray,
-    mj_matrix: np.ndarray,
-    contact_pairs: np.ndarray,
-    contact_offsets: np.ndarray,
-    binding_pairs: np.ndarray,
-    binding_offsets: np.ndarray,
-    multiplicity: np.ndarray,
-    temperature: float,
-) -> tuple[float, float, float, float, int]:
-    """Score all conformations.
-
-    Returns (best_energy, best_binding_energy, Z_sum, binding_weighted_sum, best_idx).
-    """
-    best_energy = np.inf
-    best_binding_energy = 0.0
-    best_idx = -1
-    Z_sum = 0.0
-    binding_weighted_sum = 0.0
-    n_conf = len(contact_offsets) - 1
-    skip_e = _SKIP_THRESHOLD * temperature  # skip window in energy units
-
-    for k in range(n_conf):
-        e_intra = 0.0
-        for c in range(contact_offsets[k], contact_offsets[k + 1]):
-            i = contact_pairs[c, 0]
-            j = contact_pairs[c, 1]
-            e_intra += mj_matrix[aa_indices[i], aa_indices[j]]
-
-        e_bind = 0.0
-        for c in range(binding_offsets[k], binding_offsets[k + 1]):
-            i = binding_pairs[c, 0]
-            l = binding_pairs[c, 1]
-            e_bind += mj_matrix[aa_indices[i], lig_indices[l]]
-
-        total = e_intra + e_bind
-
-        if total < best_energy:
-            best_energy = total
-            best_binding_energy = e_bind
-            best_idx = k
-
-        # skip conformations whose Boltzmann weight is negligible (exact)
-        if total <= best_energy + skip_e:
-            boltz = multiplicity[k] * np.exp(-total / temperature)
-            Z_sum += boltz
-            binding_weighted_sum += e_bind * boltz
-
-    return best_energy, best_binding_energy, Z_sum, binding_weighted_sum, best_idx
+def _shared_prefix(pairs, start, n, prev_start, prev_n):
+    """Number of leading contacts an entry shares with the previous entry."""
+    m = 0
+    while (m < n and m < prev_n
+           and pairs[start + m, 0] == pairs[prev_start + m, 0]
+           and pairs[start + m, 1] == pairs[prev_start + m, 1]):
+        m += 1
+    return m
 
 
 @numba.njit(cache=True)
@@ -514,31 +465,46 @@ def _score_conformations_batch(
     multiplicity: np.ndarray,
     temperature: float,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Score all conformations for a batch of sequences in one pass."""
+    """Score all conformations for a batch of sequences in one pass.
+
+    Returns (best_energy, best_binding_energy, Z_sum, binding_weighted_sum,
+    best_idx), each of length n_seqs.
+
+    Two things keep the per-entry work small and free of ``exp``:
+
+    - Consecutive entries share most of their leading contacts. Energies are
+      held as running sums over the contact list (row m covers the first m
+      contacts), and only the rows past the shared prefix are recomputed.
+    - An entry's Boltzmann weight is the product of per-contact factors
+      exp(-e/T). Those are tabulated per residue pair and accumulated as
+      running products alongside the sums.
+    """
     n_seqs = aa_indices_batch.shape[0]
     chain_length = aa_indices_batch.shape[1]
     lig_length = len(lig_indices)
-    n_conf = len(contact_offsets) - 1
+    n_entries = len(contact_offsets) - 1
     inv_T = 1.0 / temperature
 
-    # Precompute pair energies to eliminate double-indirect MJ lookups
+    # Pair energies and their Boltzmann factors, per sequence
     intra_e = np.empty((chain_length * chain_length, n_seqs))
+    intra_w = np.empty((chain_length * chain_length, n_seqs))
     for i in range(chain_length):
         for j in range(i + 2, chain_length):
             idx = i * chain_length + j
             for s in range(n_seqs):
-                intra_e[idx, s] = mj_matrix[
-                    aa_indices_batch[s, i], aa_indices_batch[s, j]
-                ]
+                e = mj_matrix[aa_indices_batch[s, i], aa_indices_batch[s, j]]
+                intra_e[idx, s] = e
+                intra_w[idx, s] = np.exp(-e * inv_T)
 
     bind_e = np.empty((chain_length * lig_length, n_seqs))
+    bind_w = np.empty((chain_length * lig_length, n_seqs))
     for i in range(chain_length):
         for l in range(lig_length):
             idx = i * lig_length + l
             for s in range(n_seqs):
-                bind_e[idx, s] = mj_matrix[
-                    aa_indices_batch[s, i], lig_indices[l]
-                ]
+                e = mj_matrix[aa_indices_batch[s, i], lig_indices[l]]
+                bind_e[idx, s] = e
+                bind_w[idx, s] = np.exp(-e * inv_T)
 
     best_energy = np.full(n_seqs, np.inf)
     best_binding = np.zeros(n_seqs)
@@ -546,49 +512,62 @@ def _score_conformations_batch(
     Z_sum = np.zeros(n_seqs)
     bw_sum = np.zeros(n_seqs)
 
-    # Per-conformation energy accumulators over the whole sequence batch. Summing
-    # each contact across all sequences before moving to the next contact makes the
-    # inner access `intra_e[pair_idx, :]` contiguous (row-major), turning the strided
-    # gather into a streaming one, and reads each contact_pairs entry once per
-    # conformation instead of once per (conformation, sequence).
-    e_intra_s = np.zeros(n_seqs)
-    e_bind_s = np.zeros(n_seqs)
-    skip_e = _SKIP_THRESHOLD * temperature  # skip window in energy units
+    max_contacts = 0
+    max_binding = 0
+    for k in range(n_entries):
+        max_contacts = max(max_contacts, contact_offsets[k + 1] - contact_offsets[k])
+        max_binding = max(max_binding, binding_offsets[k + 1] - binding_offsets[k])
 
-    for k in range(n_conf):
+    # Row m: energy / Boltzmann weight of the current entry's first m contacts
+    e_intra = np.zeros((max_contacts + 1, n_seqs))
+    w_intra = np.ones((max_contacts + 1, n_seqs))
+    e_bind = np.zeros((max_binding + 1, n_seqs))
+    w_bind = np.ones((max_binding + 1, n_seqs))
+    c_prev = 0
+    n_c_prev = 0
+    b_prev = 0
+    n_b_prev = 0
+
+    for k in range(n_entries):
         c_start = contact_offsets[k]
-        c_end = contact_offsets[k + 1]
-        b_start = binding_offsets[k]
-        b_end = binding_offsets[k + 1]
-
-        for s in range(n_seqs):
-            e_intra_s[s] = 0.0
-            e_bind_s[s] = 0.0
-
-        for c in range(c_start, c_end):
+        n_c = contact_offsets[k + 1] - c_start
+        for m in range(_shared_prefix(contact_pairs, c_start, n_c, c_prev, n_c_prev), n_c):
+            c = c_start + m
             pair_idx = np.int64(contact_pairs[c, 0]) * chain_length + contact_pairs[c, 1]
             for s in range(n_seqs):
-                e_intra_s[s] += intra_e[pair_idx, s]
+                e_intra[m + 1, s] = e_intra[m, s] + intra_e[pair_idx, s]
+                w_intra[m + 1, s] = w_intra[m, s] * intra_w[pair_idx, s]
+        c_prev = c_start
+        n_c_prev = n_c
 
-        for c in range(b_start, b_end):
+        b_start = binding_offsets[k]
+        n_b = binding_offsets[k + 1] - b_start
+        for m in range(_shared_prefix(binding_pairs, b_start, n_b, b_prev, n_b_prev), n_b):
+            c = b_start + m
             pair_idx = np.int64(binding_pairs[c, 0]) * lig_length + binding_pairs[c, 1]
             for s in range(n_seqs):
-                e_bind_s[s] += bind_e[pair_idx, s]
+                e_bind[m + 1, s] = e_bind[m, s] + bind_e[pair_idx, s]
+                w_bind[m + 1, s] = w_bind[m, s] * bind_w[pair_idx, s]
+        b_prev = b_start
+        n_b_prev = n_b
 
+        count = np.float64(multiplicity[k])
+        improved = False
         for s in range(n_seqs):
-            e_bind = e_bind_s[s]
-            total = e_intra_s[s] + e_bind
+            boltz = count * (w_intra[n_c, s] * w_bind[n_b, s])
+            Z_sum[s] += boltz
+            bw_sum[s] += e_bind[n_b, s] * boltz
+            improved |= e_intra[n_c, s] + e_bind[n_b, s] < best_energy[s]
 
-            if total < best_energy[s]:
-                best_energy[s] = total
-                best_binding[s] = e_bind
-                best_idx[s] = k
-
-            # skip conformations whose Boltzmann weight is negligible (exact)
-            if total <= best_energy[s] + skip_e:
-                boltz = multiplicity[k] * np.exp(-total * inv_T)
-                Z_sum[s] += boltz
-                bw_sum[s] += e_bind * boltz
+        # A new minimum is rare, so it is handled outside the loop above,
+        # which then stays branch-free and vectorizes.
+        if improved:
+            for s in range(n_seqs):
+                total = e_intra[n_c, s] + e_bind[n_b, s]
+                if total < best_energy[s]:
+                    best_energy[s] = total
+                    best_binding[s] = e_bind[n_b, s]
+                    best_idx[s] = k
 
     return best_energy, best_binding, Z_sum, bw_sum, best_idx
 
@@ -670,8 +649,8 @@ def fold(
     )
 
     best_energy, best_bind, Z_sum, binding_weighted_sum, best_idx = (
-        _score_conformations(
-            aa_idx, lig_idx, mj_matrix,
+        x[0].item() for x in _score_conformations_batch(
+            aa_idx.reshape(1, n), lig_idx, mj_matrix,
             db.contact_pairs, db.contact_offsets,
             db.binding_pairs, db.binding_offsets,
             db.multiplicity, temperature,

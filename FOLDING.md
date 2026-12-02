@@ -24,7 +24,7 @@ Two folding implementations exist:
   with energy pruning. Reference implementation for correctness testing.
 - **`fold_enum.py`** — pre-enumeration folder. Numba JIT-compiled. Enumerates
   all conformations once, stores contacts in compressed arrays, then scores
-  any sequence by summing MJ lookups over precomputed contacts. 100-555x
+  any sequence by summing MJ lookups over precomputed contacts. 430-7,000x
   faster than branch-and-bound. Used in production.
 
 ## Lattice geometry
@@ -193,15 +193,25 @@ The dataclass holds the contacts in CSR-like (compressed sparse row) layout:
 
 ### Scoring
 
-Scoring a single sequence iterates over entries, accumulating
-intra-protein and protein-ligand contact energies from the CSR arrays,
-computing Boltzmann weights for Z and the binding-weighted ensemble average.
-Each entry's weight is multiplied by its multiplicity.
+One kernel scores a batch of sequences in a single pass over the entries
+(SSWM scores all of a sequence's mutants together; `fold()` passes a batch of
+one). For each entry it needs the total contact energy, to track the native
+state, and the Boltzmann weight, for Z and the binding-weighted ensemble
+average. Each weight is multiplied by the entry's multiplicity.
 
-**Batch scoring** (used in SSWM) processes multiple sequences at once.
-It precomputes a pair energy table — `mj[aa[s,i], aa[s,j]]` for all
-residue pairs and sequences — before the conformation loop, eliminating
-repeated double-indirect MJ matrix lookups.
+Before the pass, the kernel tabulates the pair energy `mj[aa[s,i], aa[s,j]]`
+and its Boltzmann factor `exp(-e/T)` for every residue pair and sequence. Two
+things then keep the per-entry work small:
+
+- **Shared prefixes.** Entries are in enumeration order, so consecutive
+  entries share most of their leading contacts. Energies are held as running
+  sums over the contact list, and only the part of the list that differs
+  from the previous entry is recomputed.
+- **No `exp` per entry.** An entry's Boltzmann weight is the product of its
+  contacts' factors, accumulated as running products alongside the sums.
+
+The per-sequence loop that accumulates Z is branch-free and vectorizes. A new
+energy minimum is rare and is handled separately.
 
 ### Performance
 
@@ -210,11 +220,11 @@ one-time enumeration):
 
 | Chain | B&B (10 seqs) | Numba scoring (10 seqs) | Speedup |
 |-------|--------------|------------------------|---------|
-| 8-mer | 0.041s | 0.0004s | 100x |
-| 10-mer | 0.37s | 0.001s | 370x |
-| 12-mer | 3.2s | 0.007s | 460x |
-| 14-mer | 26.5s | 0.050s | 530x |
-| 16-mer | 228s | 0.41s | 555x |
+| 8-mer | 0.052s | 0.00012s | 430x |
+| 10-mer | 0.45s | 0.00025s | 1,800x |
+| 12-mer | 3.9s | 0.0012s | 3,300x |
+| 14-mer | 31.8s | 0.0064s | 5,000x |
+| 16-mer | 257s | 0.037s | 7,000x |
 
 Enumeration is a one-time cost (~3s for 18-mers with a ligand, including
 the merge). For SSWM
