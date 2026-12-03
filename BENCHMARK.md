@@ -2,7 +2,7 @@
 
 Single-worker pipeline benchmark for trajectory generation.
 Run with `python scripts/benchmark.py` (defaults: 18-mer, FWYL ligand, 1 trajectory x 100 steps).
-The commit hashes in the tables are from the development history before this repository's first commit.
+Commit hashes in rows dated before December 2026 are from the development history before this repository's first commit.
 
 ## 18-mers
 
@@ -23,6 +23,10 @@ The commit hashes in the tables are from the development history before this rep
 | 2026-05-18 | 388457d | 6.3s        | 283.6s                 | 2.84s    | precomputed energy table |
 | 2026-07-19 | 825222d | 6.4s        | 114.4s                 | 1.14s    | int8 pairs + contiguous batch gather (2.5x) |
 | 2026-07-19 | 8c49ad7 | 6.4s        | 89.1s                  | 0.89s    | skip negligible confs (exact, 1.3x here; up to ~2-3x when folded) |
+| 2026-12-02 | 94145da | 9.3s        | 126.0s                 | 1.26s    | baseline re-measured for the rows below; same folder as 8c49ad7 (numba 0.68.1, numpy 2.5.5) |
+| 2026-12-02 | cfc6104 | 1.8s        | 125.0s                 | 1.25s    | incremental contact counting (enumeration 5x) |
+| 2026-12-02 | d903975 | 2.9s        | 20.7s                  | 0.21s    | merge identical-contact conformations (6x; enumeration includes the 1.2s merge) |
+| 2026-12-02 | fdfb1f8 | 2.9s        | 7.8s                   | 0.08s    | shared prefixes + Boltzmann-factor products (2.7x) |
 
 ## 16-mers
 
