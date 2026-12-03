@@ -24,7 +24,7 @@ Two folding implementations exist:
   with energy pruning. Reference implementation for correctness testing.
 - **`fold_enum.py`** — pre-enumeration folder. Numba JIT-compiled. Enumerates
   all conformations once, stores contacts in compressed arrays, then scores
-  any sequence by summing MJ lookups over precomputed contacts. 100-555x
+  any sequence by summing MJ lookups over precomputed contacts. 430-7,000x
   faster than branch-and-bound. Used in production.
 
 ## Lattice geometry
@@ -151,33 +151,67 @@ JIT-compiled DFS:
    total contacts, without storing anything.
 2. **Pass 2 (storage):** Allocate exact-size numpy arrays and fill them.
 
-The DFS uses an explicit stack on a 41×41 boolean grid (supporting
-coordinates from −20 to +20, sufficient for chains up to ~30 residues).
+The DFS uses an explicit stack on a 43×43 boolean grid (coordinates from
+−20 to +20 plus a one-site margin, sufficient for chains up to 21 residues).
+
+Contacts are counted as the walk is built. When a residue is placed, each
+occupied neighboring site other than its chain predecessor is one new
+intra-protein contact, and each neighboring ligand site is one new binding
+contact. A finished walk's contact count is therefore known without
+inspecting it: walks below `min_contacts` (see Mean-field pruning) are
+tallied and dropped immediately, and contact pairs are listed only for the
+walks that are stored.
 
 ### ConformationDatabase
 
-A dataclass holding precomputed contacts in CSR-like (compressed sparse row)
-layout:
+A conformation's energy depends only on which residues are in contact, so
+conformations with identical intra-protein and binding contacts score
+identically for every sequence. After enumeration these are merged: the
+database holds one **entry** per distinct set of contacts, with a
+`multiplicity` counting the conformations it stands for. For 18-mers with a
+4-residue ligand, 5.39M stored conformations collapse to 595K entries.
 
-- `contact_pairs` — (total_contacts, 2) int32 array of intra-protein
+The merge is exact. A hash brings candidate conformations together, and
+their contact lists are then compared directly. Entries keep the order of
+their first conformation, so ties for the native state resolve as they would
+without merging.
+
+The dataclass holds the contacts in CSR-like (compressed sparse row) layout:
+
+- `contact_pairs` — (total_contacts, 2) int8 array of intra-protein
   contact pairs (i, j) with j > i+1.
-- `contact_offsets` — (n_conformations + 1,) int64 array where
-  `contact_offsets[k]` points to the first contact of conformation k.
+- `contact_offsets` — (n_entries + 1,) int64 array where
+  `contact_offsets[k]` points to the first contact of entry k.
 - `binding_pairs` / `binding_offsets` — same layout for protein-ligand
   contacts.
-- `coordinates` — optional (n_conformations, chain_length, 2) int32 array
-  of (x, y) positions, stored when `store_coordinates=True`.
+- `multiplicity` — (n_entries,) int64 array of conformations per entry.
+  `n_conformations` is its sum.
+- `coordinates` — optional (n_entries, chain_length, 2) int8 array of (x, y)
+  positions, stored when `store_coordinates=True`. Coordinates belong to
+  individual conformations, so in this mode nothing is merged and every
+  multiplicity is 1.
 
 ### Scoring
 
-Scoring a single sequence iterates over conformations, accumulating
-intra-protein and protein-ligand contact energies from the CSR arrays,
-computing Boltzmann weights for Z and the binding-weighted ensemble average.
+One kernel scores a batch of sequences in a single pass over the entries
+(SSWM scores all of a sequence's mutants together; `fold()` passes a batch of
+one). For each entry it needs the total contact energy, to track the native
+state, and the Boltzmann weight, for Z and the binding-weighted ensemble
+average. Each weight is multiplied by the entry's multiplicity.
 
-**Batch scoring** (used in SSWM) processes multiple sequences at once.
-It precomputes a pair energy table — `mj[aa[s,i], aa[s,j]]` for all
-residue pairs and sequences — before the conformation loop, eliminating
-repeated double-indirect MJ matrix lookups.
+Before the pass, the kernel tabulates the pair energy `mj[aa[s,i], aa[s,j]]`
+and its Boltzmann factor `exp(-e/T)` for every residue pair and sequence. Two
+things then keep the per-entry work small:
+
+- **Shared prefixes.** Entries are in enumeration order, so consecutive
+  entries share most of their leading contacts. Energies are held as running
+  sums over the contact list, and only the part of the list that differs
+  from the previous entry is recomputed.
+- **No `exp` per entry.** An entry's Boltzmann weight is the product of its
+  contacts' factors, accumulated as running products alongside the sums.
+
+The per-sequence loop that accumulates Z is branch-free and vectorizes. A new
+energy minimum is rare and is handled separately.
 
 ### Performance
 
@@ -186,13 +220,14 @@ one-time enumeration):
 
 | Chain | B&B (10 seqs) | Numba scoring (10 seqs) | Speedup |
 |-------|--------------|------------------------|---------|
-| 8-mer | 0.041s | 0.0004s | 100x |
-| 10-mer | 0.37s | 0.001s | 370x |
-| 12-mer | 3.2s | 0.007s | 460x |
-| 14-mer | 26.5s | 0.050s | 530x |
-| 16-mer | 228s | 0.41s | 555x |
+| 8-mer | 0.052s | 0.00012s | 430x |
+| 10-mer | 0.45s | 0.00025s | 1,800x |
+| 12-mer | 3.9s | 0.0012s | 3,300x |
+| 14-mer | 31.8s | 0.0064s | 5,000x |
+| 16-mer | 257s | 0.037s | 7,000x |
 
-Enumeration is a one-time cost (~6s for 18-mers with a ligand). For SSWM
+Enumeration is a one-time cost (~3s for 18-mers with a ligand, including
+the merge). For SSWM
 trajectories that fold ~60 sequences per step over 100 steps, the
 enumeration cost is amortized over thousands of fold calls.
 
@@ -239,8 +274,8 @@ for every conformation during the enumeration pass. This enables O(1)
 coordinate lookup when recovering the native conformation for display.
 
 When coordinates are not stored, the native conformation can still be
-recovered by re-enumerating SAWs and indexing into the sequence — slower but
-memory-efficient.
+recovered by re-enumerating SAWs and returning the first one whose contacts
+match the native entry — slower but memory-efficient.
 
 ## Design history
 

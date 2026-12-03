@@ -6,7 +6,7 @@
   "apo_partition_function": 9.729096322766982e+21,
   "holo_partition_function": 2.3551633385809238e+32,
   "native_binding_energy": -44.29,
-  "fitness": 43.44196263857326,
+  "fitness": 43.441962638573145,
   "ligand": {
     "sequence": "LLVYAY",
     "positions": [

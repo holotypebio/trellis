@@ -6,7 +6,7 @@
   "apo_partition_function": 3.190378002277802e+20,
   "holo_partition_function": 2.851078428470143e+32,
   "native_binding_energy": -64.05,
-  "fitness": 64.02308415467597,
+  "fitness": 64.02308415467533,
   "ligand": {
     "sequence": "LWMAWV",
     "positions": [
