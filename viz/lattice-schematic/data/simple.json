@@ -6,7 +6,7 @@
   "apo_partition_function": 3.7995381922092655e+24,
   "holo_partition_function": 2.9423328707894264e+30,
   "native_binding_energy": -17.4,
-  "fitness": 16.94062634034313,
+  "fitness": 16.940626340343083,
   "ligand": {
     "sequence": "KEVT",
     "positions": [

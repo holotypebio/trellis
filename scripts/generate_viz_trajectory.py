@@ -54,7 +54,7 @@ def fold_unique_sequences(
 ) -> dict[str, dict]:
     """Fold unique AA sequences with conformation recovery for visualization."""
     results: dict[str, dict] = {}
-    for aa in set(aa_sequences):
+    for aa in dict.fromkeys(aa_sequences):  # unique, in first-seen order
         fold_result = fold_enum(
             aa, mj, ligand, temperature, db=db, recover_conformation=True,
         )
